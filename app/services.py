@@ -42,6 +42,14 @@ class EmployeeService:
             except KeyError:
                 raise EmployeeNotFoundError(id) from None
 
+    def get_by_email(self, email: str) -> Employee:
+        email = email.lower()
+        with self._lock:
+            for e in self._store.values():
+                if e.email == email:
+                    return e
+            raise EmployeeNotFoundError(email)
+
     def update(self, id: int, data: EmployeeUpdate) -> Employee:
         with self._lock:
             if id not in self._store:

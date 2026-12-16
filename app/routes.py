@@ -30,6 +30,14 @@ def list_employees():
     return employee_service.list()
 
 
+@router.get("/by-email/{email}", response_model=Employee, summary="Get an employee by email", responses=NOT_FOUND)
+def get_employee_by_email(email: str):
+    try:
+        return employee_service.get_by_email(email)
+    except EmployeeNotFoundError:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Employee with email {email} not found")
+
+
 @router.get("/{employee_id}", response_model=Employee, summary="Get an employee", responses=NOT_FOUND)
 def get_employee(employee_id: int):
     try:

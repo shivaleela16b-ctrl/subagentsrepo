@@ -54,6 +54,16 @@ def test_create_duplicate_email(client):
     assert mk(client, email="JANE@Example.COM").status_code == 409
 
 
+def test_get_by_email(client):
+    mk(client)
+    r = client.get("/employees/by-email/JANE@example.com")
+    assert r.status_code == 200 and r.json()["id"] == 1
+
+
+def test_get_by_email_not_found(client):
+    assert client.get("/employees/by-email/nobody@example.com").status_code == 404
+
+
 def test_get(client):
     mk(client)
     r = client.get("/employees/1")
